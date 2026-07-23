@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Frontend Mentor | Hotel booking confirmation page</title>
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    body
+    {
+      display: flex;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      background-color: hsl(40, 60%, 97%);
+    }
+    .side-bar
+    {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: auto;
+      width: 20%;
+      
+    }
+    .top
+    {
+      display: flex;
+      flex-direction: column;
+      height: 60vh;
+    }
+    .logo
+    {
+      margin-top: 5%;
+      margin-left: 5%;
+      margin-right: 5%;
+      padding: 5%;
+      border-bottom: 1px solid hsl(33, 17%, 41%);
+      
+    }
+    .top ul
+    {
+      display: flex;
+      flex-direction: column;
+      height: 70%;
+      margin-left: 5%;
+      margin-right: 5%;
+      padding: 0;
+    }
+    .top ul li
+    {
+      text-decoration: none;
+      list-style: none;
+      height: 50%;
+      font-size: 14px;
+      width: 100%;
+      display: flex;
+      gap: 5%;
+      align-items: center;
+    }
+    .top ul li:hover
+    {
+      border: 1px solid hsl(42, 83%, 58%);
+      border-radius: 15px;
+      cursor: pointer;
+    }
+    .top ul li img
+    {
+      
+      height: 20px;
+    }
+    .bottom
+    {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      width: auto;
+      
+    }
+    .local-wather
+    {
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background-image: url(/assets/images/icon-weather.svg);
+      background-repeat: no-repeat;
+      background-position-x :110%;
+      background-position-y: -90%;
+      background-color: hsl(44, 84%, 75%);
+      border-radius: 10px;
+      margin-left: 5%;
+      margin-right: 5%;
+      position: relative;
+    }
+    .local-wather p
+    {
+      padding: 2.5%;
+      height: 100%;
+      font-size: 14px;
+    }
+    .attribute
+    {
+      margin-top: 5%;
+      margin-left: 5%;
+      margin-right: 5%;
+      display: flex;
+      flex-direction: column;
+      gap: 5%;
+      font-size: 14px;
+      
+    }
+    .attribution { font-size: 0.6875rem; text-align: center; width: 100%;}
+    .attribution a { color: hsl(228, 45%, 44%); }
+    main
+    {
+      display: flex;
+      flex-direction: column;
+      width: 80%;
+      height: 150vh;
+    }
+    .top-content
+    {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      height: 15vh;
+      
+    }
+    .top-content .left
+    {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-left: 2%;
+      width: fit-content;
+    }
+    .top-content .right
+    {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 30%;
+      margin-right: 2%;
+    }
+   p
+   {
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+   }
+   .btn-1
+   {
+    width: 48%;
+    height: 5vh;
+    border: 1px solid hsl(36, 22%, 86%);
+    font-size: 14px;
+    background-color: rgba(255, 255, 255, 0);
+    border-radius: 10px;
+   }
+   .btn-2
+   {
+    width: 48%;
+    height: 5vh;
+    border: 1px solid hsl(36, 22%, 86%);
+    font-size: 14px;
+    background-color: hsl(33, 15%, 15%);
+    border-radius: 10px;
+    color: white;
+   }
+   .booking-cards
+   {
+    
+    width: 100%;
+    height: 95vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url(/assets/images/illustration-sun.svg);
+    background-repeat: no-repeat;
+    background-position: 50%;
+    background-size: 20%;
+  }
+  .booking-cards:hover .left{
+    rotate: 2deg;
+    transition: 5ms;
+    transform: translateX(-15vh);
+    cursor: pointer;
+  }
+  .booking-cards:hover .right{
+    rotate: -3deg;
+    transition: 5ms;
+    transform: translateX(15vh);
+    cursor: pointer;
+  }
+  .booking-cards .left
+   {
+    border: 1px solid black;
+    width: 35%;
+    height: 80%;
+    background-color: white;
+    color: black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    rotate: -2deg;
+    border-radius: 15px;
+    box-shadow: 0px 0px 5px 5px hsla(33, 17%, 41%, 0.219); 
+    
+  }
+  .booking-cards .left .head
+   {
+   
+   width: 95%;
+   display: flex;
+   flex-direction: column;
+   justify-content: space-around;
+  }
+  .booking-cards .body 
+  {
+    width: 100%;
+    height: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .duration
+  {
+    height: 60%;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+  }
+ .duration-left
+  {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+  }
+   .duration-right
+  {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .cost
+  {
+    width: 95%;
+    height: auto;
+    
+    margin-top: 5%;
+  }
+  .bottom-recipts
+  {
+    width: 95%;
+    height: 30%;
+    display: flex;
+    flex-direction: column;
+    
+    align-items: center;
+    gap: 20%;
+    justify-content: center;
+  }
+    .booking-cards .right
+   {
+    width: 35%;
+    height: 80%;
+    background-color: hsl(15, 69%, 37%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    rotate: 3deg;
+    border-radius: 15px;
+    box-shadow: 0px 0px 5px 5px hsla(42, 83%, 58%, 0.459); 
+  }
+   .booking-cards .right .head
+   {
+    
+    height: 25%;
+    width: 95%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid black;
+    border-top-style: dotted;
+    margin-top: 5%;
+    }
+    .booking-cards .right .body
+   {
+    
+    height: 45%;
+    width: 95%;
+    display: flex;
+    flex-direction: column;
+    }
+    .booking-cards .right .bottom
+   {
+    
+    height: 25%;
+    width: 95%;
+    display: flex;
+    flex-direction: column;
+    }
+    .guest-info
+    {
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+      height: 25%;
+      
+    }
+    .arrival
+    {
+      display: flex;
+      height: 100%;
+      width: 30%;
+      justify-content: center;
+      align-items: center;
+      border-radius: 15px;
+      flex-direction: column;
+      background-color: rgb(243, 237, 237);
+      box-shadow: 1px 1px 1px 1px hsl(36, 22%, 86%);
+    }
+    .arrival .head
+    {
+      width: 95%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+      height: 10%;
+    }
+    .arrival .body
+    {
+      width: 95%;
+      height: 45%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+      flex-direction: column;
+    }
+    .arrival .bottom
+    {
+      width: 95%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+      height: 35%;
+    }
+    .Wifi
+    {
+       display: flex;
+      height: 100%;
+      width: 30%;
+      justify-content: center;
+      align-items: center;
+      border-radius: 15px;
+      flex-direction: column;
+      background-color: rgb(243, 237, 237);
+      box-shadow: 1px 1px 1px 1px hsl(36, 22%, 86%);
+    }
+    .Wifi .head
+    {
+      width: 95%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+      height: 10%;
+    }
+    .Wifi .body
+    {
+      width: 95%;
+      height: 45%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+      flex-direction: column;
+    }
+    .Wifi .bottom
+    {
+      width: 95%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5%;
+      height: 35%;
+    }
+    .Breakfast
+    {
+        display: flex;
+      height: 100%;
+      width: 30%;
+      justify-content: center;
+      align-items: center;
+      border-radius: 15px;
+      flex-direction: column;
+      background-color: rgb(243, 237, 237);
+      box-shadow: 1px 1px 1px 1px hsl(36, 22%, 86%);
+    }
+    .Breakfast .head
+    {
+      width: 95%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+      height: 10%;
+    }
+    .Breakfast .body
+    {
+      width: 95%;
+      height: 45%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+      flex-direction: column;
+    }
+    .Breakfast .bottom
+    {
+      width: 95%;
+      display: flex;
+      justify-content: center;
+      align-items: center;   
+      height: 35%;
+    }
+    #copybtn
+    {
+      color: gray;
+      display: flex;
+      font-size: 10px;
+      border: 1px;
+      background-color: hsl(30, 24%, 93%);
+      border-radius: 15px;
+    }
+    #copybtn:hover
+    {
+      border: 1px solid hsl(15, 69%, 37%);
+    }
+    .nav
+    {
+      display: none;
+    }
+    button
+    {
+      cursor: pointer;
+    }
+    button:hover
+    {
+      border: 1px solid hsl(15, 69%, 37%);
+    }
+    @media only screen and (max-width: 600px){
+      main
+      {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        height: 400vh;
+      }
+      .side-bar
+      {
+        display: none;
+      }
+      .top-content
+      {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+      }
+     .top-content .left
+      {
+        width: 100%;
+      }
+      .top-content .right
+      {
+        width: 100%;
+      }
+      .booking-cards
+      {
+        display: flex;
+        width: 100%;
+        height: 500%;
+        margin-top: 5%;
+        flex-direction: column-reverse;
+        
+      }
+      .booking-cards .left
+      {
+        width: 80%;
+        margin-top: 2%;
+      }
+       .booking-cards .right
+      {
+        width: 80%;
+      }
+      .guest-info
+      {
+        display: flex;
+        margin-top: 10%;
+        flex-direction: column;
+        width: 100%;
+        height: 500%;
+        justify-content: center;
+        align-items: center;
+        gap: 10%;
+      }
+      .arrival
+      {
+        width: 80%;
+      }
+       .Wifi
+      {
+        width: 80%;
+      }
+       .Breakfast      
+       {
+        width: 80%;
+      }
+      .nav
+      {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        border-bottom: 1px solid hsl(36, 22%, 86%);
+      }
+      .nav .nav-top
+      {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      height: 20vh;
+      align-items: center;
+      }
+      .nav .nav-body #nav-side-bar
+      {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        height: 100vh;
+        justify-content: space-between;
+      }
+        .booking-cards:hover .left
+    {
+      rotate: 2deg;
+      transform: translateX(0);
+    }
+    .booking-cards:hover .right
+    {
+      rotate: -3deg;
+      transform: translateX(0);
+    }
+    }
+  </style>
+</head>
+
+<body>
+  
+    <!-- Sidebar starts -->
+<div class="side-bar">
+  <div class="top">
+  <div class="logo">
+    <img src="/assets/images/logo.svg" alt="logo">
+  </div>
+  <ul>
+    <li><img src="/assets/images/icon-bed.svg" alt=""><p style="display: flex;width: 100%;justify-content: space-between;align-items: center;">Your stay <p style="color: white; border: 5px solid red; border-radius: 15px;background-color: red; font-size: 14px;">1</p></p></li>
+    <li> <img src="/assets/images/icon-house.svg" alt="">The house</li>
+    <li> <img src="/assets/images/icon-pin.svg" alt="">Around town</li>
+    <li><img src="/assets/images/icon-breakfast-outline.svg" alt="">Breakfast</li>
+    <li><img src="/assets/images/icon-mail.svg" alt="">Messages</li>
+  </ul>
+  </div>
+  <div class="bottom">
+    <div class="local-wather">
+        <p>Today in Cassis</p>
+        <p style="font-size: 1.5rem;">27°</p>
+        <p>Sunny · light breeze</p>
+    </div>
+      <div class="attribute">
+    <p>Est. 1987</p>
+  <p>Maison Soleil · 12 Rue des Oliviers · Cassis</p>
+  <p>© 2026 Maison Soleil</p>
+  </div>
+  </div>
+</div>
+  <!-- Sidebar ends -->
+
+  <!-- Main content starts -->
+<main>
+  <div class="nav">
+    <div class="nav-top">
+      <div class="logo-nav" style="margin-left: 5%;"><img src="/assets/images/logo.svg" alt=""></div>
+      <div id="ham-btn" style="margin-right: 5%;"><img src="/assets/images/icon-menu.svg" alt=""></div>
+    </div>
+    <div class="nav-body">
+      <div id="nav-side-bar">
+  <div class="top">
+  <ul>
+    <li><img src="/assets/images/icon-bed.svg" alt=""><p style="display: flex;width: 100%;justify-content: space-between;align-items: center;">Your stay <p style="color: white; border: 5px solid red; border-radius: 15px;background-color: red; font-size: 14px;">1</p></p></li>
+    <li> <img src="/assets/images/icon-house.svg" alt="">The house</li>
+    <li> <img src="/assets/images/icon-pin.svg" alt="">Around town</li>
+    <li><img src="/assets/images/icon-breakfast-outline.svg" alt="">Breakfast</li>
+    <li><img src="/assets/images/icon-mail.svg" alt="">Messages</li>
+  </ul>
+  </div>
+  <div class="bottom">
+    <div class="local-wather">
+        <p>Today in Cassis</p>
+        <p style="font-size: 1.5rem;">27°</p>
+        <p>Sunny · light breeze</p>
+    </div>
+      <div class="attribute">
+    <p>Est. 1987</p>
+  <p>Maison Soleil · 12 Rue des Oliviers · Cassis</p>
+  <p>© 2026 Maison Soleil</p>
+  </div>
+  </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="top-content">
+    <div class="left">
+      <p class="param">Booking .Confirmed </p>
+     <div style="display: flex;width: auto;"><p style="font-size: 2rem;">Bienvenue,</p> <p style="font-style: oblique; font-size: 2rem; color: hsl(340, 48%, 52%);">Lucia.</p></div>
+   
+    </div>
+    <div class="right">
+      <button class="btn-1"> Print receipt</button>
+      <button class="btn-2"> Add to calendar</button>
+    </div>
+  </div>
+  
+  <!-- Booking cards start -->
+
+  <div class="booking-cards">
+      <!-- Receipt card -->
+    <div class="left">
+      <div class="head">
+        <div style="display: flex;justify-content: space-between; width: 100%;"><p>Receipt</p> <p> № MS-2026</p></div>
+        <div style="display: flex;justify-content: space-between; width: 100%;"><p style="font-size: 1.3rem;">Your stay </p><p>0421-AH</p></div>
+      </div>
+      <div class="body">
+        <div class="duration">
+          <div class="duration-left">
+                <p>Check in</p>
+                <p style="font-size: 1.5rem;">25 Apr</p>
+                <p>Saturday · 15:00</p>
+          </div>
+          <div class="duration-right">     
+                <p>Check out</p>
+                <p style="font-size: 1.5rem;">29 Apr</p>
+                <p>Wednesday · 11:00</p>
+          </div>
+        </div>
+        <div class="cost">
+          <div style="display: flex;justify-content: space-between; width: 100%;"><p>Room · La Garrigue · 4 nights</p> <p> € 620.00</p></div>
+          <div style="display: flex;justify-content: space-between; width: 100%;"><p>Breakfast · 2 guests
+  </p> <p>   € 96.00</p></div>
+          <div style="display: flex;justify-content: space-between; width: 100%;"><p>  Tourist tax
+  </p> <p> € 14.40</p></div>
+      
+        
+        </div>
+      </div>
+      <div class="bottom-recipts">
+        <div style="display: flex;justify-content: space-between; width: 100%;"><p>  Total paid</p> <p style="font-size: 1.5rem;">  € 730.40</p></div>
+          <div style="display: flex;justify-content: space-between; width: 100%;"><p> Paid · Wise · GBP</p> <img src="/assets/images/icon-barcode.svg" alt=""></div>
+          
+      </div>
+    </div>
+      <!-- Note from host card -->
+
+    <div class="right">
+      <div class="head">
+        <div style="display: flex;justify-content: space-between; width: 100%;"><p>WELCOME CARD</p><img src="/assets/images/icon-sun.svg" alt=""></div>
+       
+      </div>
+      <div class="body">
+         <div style="display: flex;justify-content: space-between; width: 100%; height: 100%;"><p style="font-size: 1rem;font-style: oblique;"> A note from your host,</p></div>
+         <div style="display: flex;justify-content: space-between; width: 100%;height: 100%;"><p style="font-size: 1.5rem; font-style: oblique;">Margaux.
+         </p></div>
+        <div style="display: flex;justify-content: space-between; width: 100%;height: 100%;"><p> We're so glad you're coming. The shutters will be open, the lemonade cold, and the cat - Poivre - pretending not to notice you.</p> </div>
+       
+      </div>
+      <div class="bottom">
+          <div style="display: flex;justify-content: space-between; width: 100%;height: 100%;"><p>Room</p></div>
+          <div style="display: flex;justify-content: space-between; width: 100%;height: 100%;"><p>  La Garrigue</p></div>
+          
+      
+      </div>
+    </div>
+      <!-- Booking cards end -->
+
+  </div>
+
+
+  <!-- Guest info row starts -->
+<div class="guest-info">
+  <div class="arrival">
+    <div class="head">
+       <div style="display: flex;justify-content: space-between; width: 100%;align-items: center
+       ;"><p style="width: 30%;display: flex;justify-content: space-between;align-items: center;color: hsl(18, 62%, 47%);"><img style="background-color: hsl(15, 69%, 37%);" src="/assets/images/icon-key.svg" alt="">Arrival</p> <p style="color: hsl(18, 62%, 47%);">01</p></div>
+    </div>    
+      <div class="body">
+       <div style="display: flex;justify-content: space-between; width: 100%;"><p style="font-size: 1.2rem;">Check-in from 15:00</p></div>
+       <div style="display: flex;justify-content: space-between; width: 100%;"><p>  Sat, 25 April</p></div>   
+      </div>
+      <div class="bottom">
+        <div style="display: flex;justify-content: space-between; width: 100%;"><p>
+  Ring the brass bell by the blue door. If we're at the market, the key is in the terracotta pot by the olive tree.
+</p></div>
+      </div>   
+  </div>
+  
+  <!-- Wifi -->
+
+  <div class="Wifi">
+      <div class="head">
+       <div style="display: flex;justify-content: space-between; width: 100%;align-items: center
+       ;"><p style="width: 30%;display: flex;justify-content: space-between;align-items: center;color: hsl(230, 49%, 56%);"><img style="background-color: hsl(230, 49%, 56%);" src="/assets/images/icon-wifi.svg" alt="">Wifi</p> <p style="color: hsl(230, 49%, 56%);">02</p></div>
+    </div>       
+      <div class="body">
+       <div style="display: flex;justify-content: space-between; width: 100%;"><p style="font-size: 1.3rem;">Le Soleil · Guest</p></div>
+       <div style="display: flex;justify-content: space-between; width: 100%;"><p>Password below</p></div>   
+      </div>
+      <div class="bottom">
+       <div style="background-color: hsl(36, 22%, 86%); border-radius: 15px; display: flex;justify-content: space-between; width: 100%; height: 30%; align-items: center;"><p style="font-size: 10px;">NETWORK</p><p style="font-size: 10px;">Le Soleil · Guest</p></div>
+       <div style="background-color: hsl(36, 22%, 86%);border-radius: 15px;display: flex;justify-content: space-between; width: 100%; height: 30%; align-items: center;">
+        <p style="font-size: 10px;">Password</p><p style="font-size: 10px;display: flex;align-items: center;">soleil-2026<button id="copybtn" >copy</button></p>
+      
+      </div>   
+   
+      </div>   
+  </div>
+  <!-- Breakfast -->
+   
+  <div class="Breakfast">
+  <div class="head">
+       <div style="display: flex;justify-content: space-between; width: 100%;align-items: center
+       ;"><p style="width: 40%;display: flex;justify-content: space-between;align-items: center;color: hsl(340, 48%, 52%);"><img style="background-color: hsl(340, 48%, 52%);" src="/assets/images/icon-breakfast.svg" alt="">Breakfast</p> <p style="color: hsl(340, 48%, 52%);">03</p></div>
+    </div>
+       
+      <div class="body">
+       <div style="display: flex;justify-content: space-between; width: 100%;"><p style="font-size: 1.2rem;"> Served 8 - 10:30</p></div>
+       <div style="display: flex;justify-content: space-between; width: 100%;"><p>On the terrace
+  </p></div>   
+      </div>
+      <div class="bottom">
+        <div style="display: flex;justify-content: space-between; width: 100%;"><p>
+Fresh figs, Marseille honey, pain au levain, and espresso. Gluten-free option? Leave a note the night before.
+</p></div>
+      </div>   
+  </div>
+</div>
+<!-- Guest info row ends -->
+  
+
+  <!-- Main content ends -->
+   
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="#">Your Name Here</a>.
+  </footer>
+</main>
+
+</body>
+<script>
+  const hambtn  = document.getElementById("ham-btn");
+  const display = document.getElementById('nav-side-bar');
+  hambtn.addEventListener('click', () => {
+  const isShown = getComputedStyle(display).display !== 'none';
+  display.style.display = isShown ? 'none' : 'flex';
+});
+
+</script>
+</html>
